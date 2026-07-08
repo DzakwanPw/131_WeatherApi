@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather API</title>
+</head>
+<body>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+    <h2>Cek Cuaca</h2>
+    <input type="text" id="inputKota" placeholder="Masukkan nama kota">
+    <button id="btnCari">Cari</button>
+
+    <hr>
+
+    <h3>Lokasi</h3>
+    Nama: <span id="name"></span><br>
+    Region: <span id="region"></span><br>
+    Country: <span id="country"></span><br>
+    Latitude: <span id="lat"></span><br>
+    Longitude: <span id="lon"></span><br>
+
+    <h3>Cuaca</h3>
+    Suhu (Celcius): <span id="temp_c"></span> °C<br>
+    Suhu (Fahrenheit): <span id="temp_f"></span> °F<br>
+    Awan (Cloud): <span id="cloud"></span> %<br>
+    Kelembapan (Humidity): <span id="humidity"></span> %<br>
+
+    <script>
+        const apiKey = "9c040f8ea0a54c14b6f24843260807";
+
+        function cariCuaca(kota) {
+            const urlapi = "http://api.weatherapi.com/v1/current.json?key=" + apiKey + "&q=" + kota + "&aqi=no";
+
+            $.ajax({
+                url: urlapi,
+                method: "GET",
+                success: function(data) {
+                    console.log(data);
+
+                    document.getElementById("name").innerHTML = data.location.name;
+                    document.getElementById("region").innerHTML = data.location.region;
+                    document.getElementById("country").innerHTML = data.location.country;
+                    document.getElementById("lat").innerHTML = data.location.lat;
+                    document.getElementById("lon").innerHTML = data.location.lon;
+
+                    document.getElementById("temp_c").innerHTML = data.current.temp_c;
+                    document.getElementById("temp_f").innerHTML = data.current.temp_f;
+                    document.getElementById("cloud").innerHTML = data.current.cloud;
+                    document.getElementById("humidity").innerHTML = data.current.humidity;
+                },
+                error: function(error) {
+                    console.log(error);
+                    alert("Kota tidak ditemukan atau terjadi kesalahan.");
+                }
+            });
+        }
+
+        $("#btnCari").on("click", function() {
+            const kota = $("#inputKota").val();
+            if (kota.trim() !== "") {
+                cariCuaca(kota);
+            } else {
+                alert("Masukkan nama kota dulu!");
+            }
+        });
+
+        cariCuaca("Yogyakarta");
+    </script>
+<div>
+    <br>
+    <h5>NAMA : Dzakwan Putra Wicaksono <br> NIM : 20240140131</h5> 
+</div>
+
+
+</body>
+</html>
